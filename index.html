@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್ | GHPS ಬೊಮ್ಲಾಪುರ</title>
+<title>ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್ - GHPS Bomlapura</title>
 <style>
-:root{--bg:#101a38;--panel:#1d2c5c;--tile:#2b407b;--gold:#ffca28;--ink:#fff;--muted:#cbd6f4;--green:#1d9b69;--red:#c94b58}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Kannada",sans-serif}
-header{text-align:center;padding:24px 14px;background:#203467}header h1{margin:5px;color:var(--gold);font-size:clamp(25px,4vw,38px)}header p{margin:8px;color:var(--muted)}
-main{max-width:1050px;margin:auto;padding:18px}.card{background:var(--panel);padding:20px;border-radius:16px;margin:0 0 18px;box-shadow:0 6px 20px #0002}
-h2{color:var(--gold);margin-top:0}h3{color:var(--gold)}button,select,input{font:inherit;border:0;border-radius:10px;padding:12px;margin:5px 3px}
-button{background:var(--gold);color:#172044;font-weight:700;cursor:pointer}button.secondary{background:#344a86;color:white}button.danger{background:#b83b4b;color:white}button:disabled{opacity:.45;cursor:not-allowed}
-input,select{background:#fff;color:#172044;width:100%;margin:6px 0}label{display:block;margin-top:9px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.team{background:var(--tile);padding:14px;text-align:center;border-radius:12px}.team strong{display:block}.team span{display:block;font-size:27px;color:var(--gold);margin:5px}
-.rounds{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.round{background:#293e78;color:white;text-align:left;padding:15px;border:2px solid transparent}.round.active{border-color:var(--gold);background:#354e91}.round small{display:block;color:#d6def8;font-weight:400;margin-top:5px}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.options button{text-align:left;background:#344a86;color:white;min-height:54px}.options button.correct{background:#187a54}.options button.wrong{background:#a43d4a}
-.hidden{display:none!important}.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.pill{display:inline-block;background:#344a86;padding:7px 12px;border-radius:20px;color:white}
-#question{font-size:clamp(20px,3vw,29px);line-height:1.5}.timer{font-size:26px;color:var(--gold);font-weight:bold}.notice{padding:12px;background:#17264f;border-radius:10px;margin:12px 0}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scoreline{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ffffff22}
-footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.rounds,.options,.admin-grid{grid-template-columns:1fr}main{padding:12px}.card{padding:16px}}
+:root{--bg:#101a39;--panel:#1e2e5d;--tile:#2b427d;--gold:#ffc928;--white:#f7f8ff;--muted:#c5d0ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans Kannada",sans-serif}
+header{text-align:center;background:var(--panel);padding:28px 14px}header h1{margin:0;color:var(--gold);font-size:clamp(25px,4vw,40px)}header p{margin:10px 0 0;color:var(--muted)}
+main{max-width:1100px;margin:24px auto;padding:0 14px}.panel{background:var(--panel);padding:22px;border-radius:18px;margin:18px 0}
+h2{color:var(--gold);margin:0 0 18px;font-size:clamp(21px,3vw,30px)}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.team{background:var(--tile);padding:18px 8px;text-align:center;border-radius:14px}.team b{font-size:21px}.score{font-size:32px;color:var(--gold);margin:8px}
+label{display:block;margin:14px 0 7px;color:var(--muted);font-size:18px}
+input,select,textarea{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;background:#fff;color:#182344}
+textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{border:0;border-radius:11px;padding:13px 19px;background:var(--gold);color:#172348;font-size:17px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#dbe4ff}button.danger{background:#ff7777}button:disabled{opacity:.5}
+.small{font-size:14px;color:var(--muted)}.subject-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.subject{background:var(--tile);border:2px solid transparent;padding:17px 8px;border-radius:13px;text-align:center;cursor:pointer;font-weight:bold}
+.subject.active{border-color:var(--gold);color:var(--gold)}
+#playArea{display:none}.question{font-size:clamp(22px,3vw,32px);line-height:1.5;margin:18px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{background:#fff;color:#172348;text-align:left;font-weight:normal;margin:0}.answer.correct{background:#8be0a5}.answer.wrong{background:#ff9c9c}
+#notice{color:var(--gold);font-weight:bold;margin-top:12px}.hidden{display:none}
+@media(max-width:700px){.scoreboard{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.subject-list{grid-template-columns:repeat(2,1fr)}.answers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -29,163 +31,93 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 <p>ಪ್ರಶ್ನಿಸು • ಯೋಚಿಸು • ಉತ್ತರಿಸು • ಗೆಲ್ಲು</p>
 </header>
 <main>
-<section class="card">
-<h2>🏅 ತಂಡಗಳ ಒಟ್ಟು ಅಂಕಗಳು</h2>
-<div class="grid" id="scores"></div>
-<p class="muted">ಎಲ್ಲಾ ರೌಂಡ್‌ಗಳ ಅಂಕಗಳು ಇಲ್ಲಿ ಒಟ್ಟಾಗಿ ಸೇರುತ್ತವೆ.</p>
+<section class="panel">
+<h2>🏅 ತಂಡಗಳ ಅಂಕಗಳು</h2>
+<div class="scoreboard">
+<div class="team"><b>ತಂಡ A</b><div class="score" id="scoreA">0</div>ಅಂಕಗಳು</div>
+<div class="team"><b>ತಂಡ B</b><div class="score" id="scoreB">0</div>ಅಂಕಗಳು</div>
+<div class="team"><b>ತಂಡ C</b><div class="score" id="scoreC">0</div>ಅಂಕಗಳು</div>
+<div class="team"><b>ತಂಡ D</b><div class="score" id="scoreD">0</div>ಅಂಕಗಳು</div>
+</div>
+<button class="secondary" onclick="resetScores()">ಅಂಕಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</button>
 </section>
 
-<section class="card" id="setup">
-<h2>🎯 ರೌಂಡ್ ಆಯ್ಕೆಮಾಡಿ</h2>
-<div class="rounds" id="roundButtons">
-<button class="round active" data-round="r1" onclick="chooseRound('r1')">ROUND 1 – ಸಾಮಾನ್ಯ ಜ್ಞಾನ<small>ಎಲ್ಲ ವಿಷಯಗಳ ಮಿಶ್ರ ಪ್ರಶ್ನೆಗಳು</small></button>
-<button class="round" data-round="r2" onclick="chooseRound('r2')">ROUND 2 – ವಿಷಯವಾರು<small>ಒಂದು ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ</small></button>
-<button class="round" data-round="r3" onclick="chooseRound('r3')">ROUND 3 – ಚಿತ್ರ / ಗುರುತಿಸುವಿಕೆ<small>ಚಿತ್ರ ಆಧಾರಿತ ಅಥವಾ ಗುರುತಿಸುವ ಪ್ರಶ್ನೆಗಳು</small></button>
-<button class="round" data-round="r4" onclick="chooseRound('r4')">ROUND 4 – ವೇಗದ ಉತ್ತರ<small>ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 10 ಸೆಕೆಂಡ್</small></button>
-<button class="round" data-round="r5" onclick="chooseRound('r5')">ROUND 5 – ಬಜರ್ ರೌಂಡ್<small>ಶಿಕ್ಷಕರು ಮೊದಲು ಉತ್ತರಿಸುವ ತಂಡವನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತಾರೆ</small></button>
+<section class="panel">
+<h2>📚 ವಿಷಯ / ರೌಂಡ್ ಆಯ್ಕೆ</h2>
+<p class="small">ನಿಮಗೆ ಬೇಕಾದ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಪ್ರತಿಯೊಂದು ವಿಷಯವೂ ಪ್ರತ್ಯೇಕ ರೌಂಡ್ ಆಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</p>
+<div class="subject-list" id="subjectList">
+<div class="subject active" data-subject="ಸಾಮಾನ್ಯ ಜ್ಞಾನ" onclick="chooseSubject(this)">🌍<br>ಸಾಮಾನ್ಯ ಜ್ಞಾನ</div>
+<div class="subject" data-subject="ವಿಜ್ಞಾನ" onclick="chooseSubject(this)">🔬<br>ವಿಜ್ಞಾನ</div>
+<div class="subject" data-subject="ಗಣಿತ" onclick="chooseSubject(this)">➗<br>ಗಣಿತ</div>
+<div class="subject" data-subject="ಸಮಾಜ ವಿಜ್ಞಾನ" onclick="chooseSubject(this)">🏛️<br>ಸಮಾಜ ವಿಜ್ಞಾನ</div>
+<div class="subject" data-subject="ಇಂಗ್ಲಿಷ್" onclick="chooseSubject(this)">🔤<br>ಇಂಗ್ಲಿಷ್</div>
 </div>
-<div id="subjectBox" class="hidden">
-<label for="subject">ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ</label>
-<select id="subject">
-<option value="ಕನ್ನಡ">ಕನ್ನಡ</option><option value="ಇಂಗ್ಲಿಷ್">ಇಂಗ್ಲಿಷ್</option><option value="ಗಣಿತ">ಗಣಿತ</option><option value="ವಿಜ್ಞಾನ">ವಿಜ್ಞಾನ</option><option value="ಸಮಾಜ ವಿಜ್ಞಾನ">ಸಮಾಜ ವಿಜ್ಞಾನ</option><option value="ಸಾಮಾನ್ಯ ಜ್ಞಾನ">ಸಾಮಾನ್ಯ ಜ್ಞಾನ</option><option value="ಕ್ರೀಡೆ">ಕ್ರೀಡೆ</option>
+<label for="subjectSelect">ಆಯ್ಕೆ ಮಾಡಿದ ವಿಷಯ</label>
+<select id="subjectSelect" onchange="selectSubjectFromDropdown()">
+<option>ಸಾಮಾನ್ಯ ಜ್ಞಾನ</option><option>ವಿಜ್ಞಾನ</option><option>ಗಣಿತ</option><option>ಸಮಾಜ ವಿಜ್ಞಾನ</option><option>ಇಂಗ್ಲಿಷ್</option>
 </select>
-</div>
-<div class="row">
-<div><label>ಪ್ರಶ್ನೆಗೆ ಸಮಯ (ಸೆಕೆಂಡ್)</label><input type="number" id="seconds" value="30" min="5" max="180"></div>
-<div><label>ಸರಿಯಾದ ಉತ್ತರದ ಅಂಕ</label><input type="number" id="points" value="10" min="1" max="100"></div>
-</div>
-<button onclick="startRound()">ಆಯ್ದ ರೌಂಡ್ ಪ್ರಾರಂಭಿಸಿ ▶</button>
-<button class="secondary" onclick="showAdmin()">ಶಿಕ್ಷಕರ ವಿಭಾಗ ⚙</button>
-<button class="secondary" onclick="showRules()">ನಿಯಮಗಳು</button>
-<div id="setupMessage" class="muted"></div>
 </section>
 
-<section class="card hidden" id="game">
-<div class="row"><strong id="roundLabel"></strong><span class="timer" id="timer">30</span></div>
-<p class="muted" id="subjectLabel"></p>
-<h2 id="question"></h2>
-<div id="questionImageWrap" class="hidden"><img id="questionImage" alt="ಪ್ರಶ್ನೆಯ ಚಿತ್ರ" style="max-width:100%;max-height:320px;border-radius:12px"></div>
-<div class="notice" id="turnInfo"></div>
-<div class="options" id="options"></div>
-<p id="message" aria-live="polite"></p>
-<div class="row">
-<button id="next" class="hidden" onclick="nextQuestion()">ಮುಂದಿನ ಪ್ರಶ್ನೆ ➜</button>
-<button class="secondary" onclick="endRound()">ರೌಂಡ್ ಮುಗಿಸಿ</button>
+<section class="panel">
+<h2>⚙️ ಶಿಕ್ಷಕರ ವಿಭಾಗ – ಪ್ರಶ್ನೆ ನಿರ್ವಹಣೆ</h2>
+<p class="small">ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ, ಪ್ರಶ್ನೆ ಮತ್ತು ನಾಲ್ಕು ಉತ್ತರಗಳನ್ನು ನಮೂದಿಸಿ. ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+<label for="adminSubject">ಯಾವ ವಿಷಯಕ್ಕೆ ಪ್ರಶ್ನೆ ಸೇರಿಸಬೇಕು?</label>
+<select id="adminSubject"><option>ಸಾಮಾನ್ಯ ಜ್ಞಾನ</option><option>ವಿಜ್ಞಾನ</option><option>ಗಣಿತ</option><option>ಸಮಾಜ ವಿಜ್ಞಾನ</option><option>ಇಂಗ್ಲಿಷ್</option></select>
+<label for="qText">ಪ್ರಶ್ನೆ</label><textarea id="qText" placeholder="ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ"></textarea>
+<label for="imageUrl">ಚಿತ್ರದ URL (ಐಚ್ಛಿಕ)</label><input id="imageUrl" placeholder="ಚಿತ್ರದ ಲಿಂಕ್ ಇದ್ದರೆ ಇಲ್ಲಿ ಹಾಕಿ">
+<div class="grid">
+<div><label for="optA">ಆಯ್ಕೆ A</label><input id="optA" placeholder="ಮೊದಲ ಉತ್ತರ"></div>
+<div><label for="optB">ಆಯ್ಕೆ B</label><input id="optB" placeholder="ಎರಡನೇ ಉತ್ತರ"></div>
+<div><label for="optC">ಆಯ್ಕೆ C</label><input id="optC" placeholder="ಮೂರನೇ ಉತ್ತರ"></div>
+<div><label for="optD">ಆಯ್ಕೆ D</label><input id="optD" placeholder="ನಾಲ್ಕನೇ ಉತ್ತರ"></div>
 </div>
+<label for="correct">ಸರಿಯಾದ ಉತ್ತರ</label>
+<select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<button onclick="addQuestion()">ಪ್ರಶ್ನೆ ಸೇರಿಸಿ +</button>
+<button class="secondary" onclick="showQuestionCount()">ಪ್ರಶ್ನೆಗಳ ಸಂಖ್ಯೆ ನೋಡಿ</button>
+<div id="notice"></div>
 </section>
 
-<section class="card hidden" id="buzzer">
-<h2>🔔 ಬಜರ್ ರೌಂಡ್</h2>
-<p id="buzzerQuestion"></p>
-<p class="muted">ಮೊದಲು ಬಜರ್ ಒತ್ತಿದ ತಂಡವನ್ನು ಶಿಕ್ಷಕರು ಆಯ್ಕೆಮಾಡಿ.</p>
-<div class="grid" id="buzzerTeams"></div>
-<div id="buzzerAnswer" class="hidden">
-<p id="buzzerTeamLabel"></p>
-<div class="options" id="buzzerOptions"></div>
+<section class="panel">
+<h2>🎮 ಕ್ವಿಜ್ ಪ್ರಾರಂಭಿಸಿ</h2>
+<p>ಆಯ್ಕೆ ಮಾಡಿದ ವಿಷಯದ ಪ್ರಶ್ನೆಗಳನ್ನು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಪ್ರದರ್ಶಿಸಿ.</p>
+<label for="teamSelect">ಈಗ ಉತ್ತರಿಸುವ ತಂಡ</label>
+<select id="teamSelect"><option value="A">ತಂಡ A</option><option value="B">ತಂಡ B</option><option value="C">ತಂಡ C</option><option value="D">ತಂಡ D</option></select>
+<button onclick="startQuiz()">ಆಯ್ಕೆ ಮಾಡಿದ ವಿಷಯದ ಕ್ವಿಜ್ ಪ್ರಾರಂಭಿಸಿ</button>
+<div id="playArea">
+<div class="small" id="progress"></div>
+<div class="question" id="questionText"></div>
+<img id="questionImage" style="display:none;max-width:100%;max-height:300px;border-radius:12px" alt="ಪ್ರಶ್ನೆಯ ಚಿತ್ರ">
+<div class="answers" id="answers"></div>
+<div id="feedback"></div>
+<button id="nextBtn" class="secondary hidden" onclick="nextQuestion()">ಮುಂದಿನ ಪ್ರಶ್ನೆ</button>
+<button class="danger" onclick="endQuiz()">ಕ್ವಿಜ್ ಮುಗಿಸಿ</button>
 </div>
-<p id="buzzerMessage"></p>
-<button class="secondary" onclick="nextBuzzer()">ಮುಂದಿನ ಬಜರ್ ಪ್ರಶ್ನೆ</button>
-<button class="secondary" onclick="endRound()">ರೌಂಡ್ ಮುಗಿಸಿ</button>
-</section>
-
-<section class="card hidden" id="result">
-<h2>🏆 ರೌಂಡ್ ಫಲಿತಾಂಶ</h2><div id="roundResult"></div>
-<button onclick="backToSetup()">ಮುಂದಿನ ರೌಂಡ್ ಆಯ್ಕೆಮಾಡಿ</button>
-</section>
-
-<section class="card hidden" id="admin">
-<h2>⚙ ಶಿಕ್ಷಕರ ವಿಭಾಗ – ಪ್ರಶ್ನೆ ನಿರ್ವಹಣೆ</h2>
-<p class="muted">ಪ್ರಶ್ನೆಯನ್ನು ಯಾವ ರೌಂಡ್ ಮತ್ತು ವಿಷಯಕ್ಕೆ ಸೇರಿಸಬೇಕು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
-<div class="admin-grid">
-<div><label>ರೌಂಡ್</label><select id="adminRound"><option value="r1">Round 1 – ಸಾಮಾನ್ಯ ಜ್ಞಾನ</option><option value="r2">Round 2 – ವಿಷಯವಾರು</option><option value="r3">Round 3 – ಚಿತ್ರ / ಗುರುತಿಸುವಿಕೆ</option><option value="r4">Round 4 – ವೇಗದ ಉತ್ತರ</option><option value="r5">Round 5 – ಬಜರ್</option></select></div>
-<div><label>ವಿಷಯ</label><select id="adminSubject"><option>ಸಾಮಾನ್ಯ ಜ್ಞಾನ</option><option>ಕನ್ನಡ</option><option>ಇಂಗ್ಲಿಷ್</option><option>ಗಣಿತ</option><option>ವಿಜ್ಞಾನ</option><option>ಸಮಾಜ ವಿಜ್ಞಾನ</option><option>ಕ್ರೀಡೆ</option></select></div>
-</div>
-<label>ಪ್ರಶ್ನೆ</label><input id="qtext" placeholder="ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ">
-<label>ಚಿತ್ರದ URL (ಐಚ್ಛಿಕ)</label><input id="imageUrl" placeholder="ಚಿತ್ರದ ಲಿಂಕ್ ಇದ್ದರೆ ಇಲ್ಲಿ ಹಾಕಿ">
-<div class="admin-grid">
-<div><label>ಆಯ್ಕೆ A</label><input id="optA" placeholder="ಮೊದಲ ಉತ್ತರ"></div>
-<div><label>ಆಯ್ಕೆ B</label><input id="optB" placeholder="ಎರಡನೇ ಉತ್ತರ"></div>
-<div><label>ಆಯ್ಕೆ C</label><input id="optC" placeholder="ಮೂರನೇ ಉತ್ತರ"></div>
-<div><label>ಆಯ್ಕೆ D</label><input id="optD" placeholder="ನಾಲ್ಕನೇ ಉತ್ತರ"></div>
-</div>
-<label>ಸರಿಯಾದ ಉತ್ತರ</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-<button onclick="addQuestion()">ಪ್ರಶ್ನೆ ಉಳಿಸಿ +</button>
-<button class="secondary" onclick="exportQuestions()">ಪ್ರಶ್ನೆಗಳನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡಿ</button>
-<button class="secondary" onclick="hideAdmin()">ಹಿಂದಕ್ಕೆ</button>
-<p id="adminMessage" aria-live="polite"></p>
-<h3>ಪ್ರಶ್ನೆಗಳ ಪಟ್ಟಿ</h3><div id="questionList"></div>
-<p class="muted">ಗಮನಿಸಿ: ಈ ಆವೃತ್ತಿಯ ಪ್ರಶ್ನೆಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಬೇರೆ ಸಾಧನಗಳ ನಡುವೆ ಹಂಚಿಕೊಳ್ಳಲು ನಂತರ ಆನ್‌ಲೈನ್ ಡೇಟಾಬೇಸ್ ಜೋಡಿಸಬೇಕು.</p>
-</section>
-
-<section class="card hidden" id="rules">
-<h2>📘 ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು</h2>
-<ul><li>ನಾಲ್ಕು ತಂಡಗಳು: A, B, C ಮತ್ತು D.</li><li>ಪ್ರಶ್ನೆಗಳು ಆಯ್ಕೆ ಮಾಡಿದ ರೌಂಡ್‌ಗೆ ಅನುಗುಣವಾಗಿ ಬರುತ್ತವೆ.</li><li>ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ತಂಡಗಳ ಸರದಿ A, B, C, D ಕ್ರಮದಲ್ಲಿ ಸಾಗುತ್ತದೆ.</li><li>ಸರಿಯಾದ ಉತ್ತರಕ್ಕೆ ಆಯ್ಕೆ ಮಾಡಿದ ಅಂಕಗಳು ಸೇರುತ್ತವೆ.</li><li>ಬಜರ್ ರೌಂಡ್‌ನಲ್ಲಿ ಶಿಕ್ಷಕರು ಮೊದಲು ಬಜರ್ ಒತ್ತಿದ ತಂಡವನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತಾರೆ.</li><li>ಎಲ್ಲಾ ರೌಂಡ್‌ಗಳ ಒಟ್ಟು ಅಂಕಗಳೇ ಅಂತಿಮ ಫಲಿತಾಂಶ.</li></ul>
-<button onclick="hideRules()">ಹಿಂದಕ್ಕೆ</button>
 </section>
 </main>
-<footer>ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್ • GHPS ಬೊಮ್ಲಾಪುರ</footer>
-
 <script>
-const $=id=>document.getElementById(id);
-const roundNames={r1:"ROUND 1 – ಸಾಮಾನ್ಯ ಜ್ಞಾನ",r2:"ROUND 2 – ವಿಷಯವಾರು",r3:"ROUND 3 – ಚಿತ್ರ / ಗುರುತಿಸುವಿಕೆ",r4:"ROUND 4 – ವೇಗದ ಉತ್ತರ",r5:"ROUND 5 – ಬಜರ್ ರೌಂಡ್"};
-const sample=[
-{round:"r1",subject:"ಸಾಮಾನ್ಯ ಜ್ಞಾನ",q:"ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?",o:["ಮೈಸೂರು","ಬೆಂಗಳೂರು","ಮಂಗಳೂರು","ಹುಬ್ಬಳ್ಳಿ"],c:1},
-{round:"r1",subject:"ವಿಜ್ಞಾನ",q:"ಸಸ್ಯಗಳು ಆಹಾರ ತಯಾರಿಸುವ ಕ್ರಿಯೆ ಯಾವುದು?",o:["ಉಸಿರಾಟ","ಜೀರ್ಣಕ್ರಿಯೆ","ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ","ಆವಿಯಾಗುವಿಕೆ"],c:2},
-{round:"r1",subject:"ಗಣಿತ",q:"12 × 5 ಎಷ್ಟು?",o:["50","55","60","65"],c:2},
-{round:"r1",subject:"ಸಮಾಜ ವಿಜ್ಞಾನ",q:"ಭಾರತದ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನ ಯಾವುದು?",o:["ಆಗಸ್ಟ್ 15","ಜನವರಿ 26","ಅಕ್ಟೋಬರ್ 2","ನವೆಂಬರ್ 14"],c:1},
-{round:"r1",subject:"ಕನ್ನಡ",q:"ಕನ್ನಡದ ಮೊದಲ ಜ್ಞಾನಪೀಠ ಪ್ರಶಸ್ತಿ ಪಡೆದವರು ಯಾರು?",o:["ಕುವೆಂಪು","ಬೇಂದ್ರೆ","ಕಾರಂತ","ಮಾಸ್ತಿ"],c:0},
-{round:"r2",subject:"ಗಣಿತ",q:"ಒಂದು ತ್ರಿಭುಜದ ಒಳಕೋನಗಳ ಮೊತ್ತ ಎಷ್ಟು?",o:["90°","180°","270°","360°"],c:1},
-{round:"r3",subject:"ಸಾಮಾನ್ಯ ಜ್ಞಾನ",q:"ಈ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಭಾರತದ ರಾಷ್ಟ್ರಪಕ್ಷಿಯನ್ನು ಗುರುತಿಸಿ.",o:["ನವಿಲು","ಗಿಳಿ","ಹದ್ದು","ಪಾರಿವಾಳ"],c:0},
-{round:"r4",subject:"ಸಾಮಾನ್ಯ ಜ್ಞಾನ",q:"ಒಂದು ವಾರದಲ್ಲಿ ಎಷ್ಟು ದಿನಗಳಿವೆ?",o:["ಐದು","ಆರು","ಏಳು","ಎಂಟು"],c:2},
-{round:"r5",subject:"ಸಾಮಾನ್ಯ ಜ್ಞಾನ",q:"ಭಾರತದ ರಾಷ್ಟ್ರಗೀತೆ ಯಾವುದು?",o:["ವಂದೇ ಮಾತರಂ","ಜನ ಗಣ ಮನ","ಸಾರೆ ಜಹಾಂ ಸೇ ಅಚ್ಛಾ","ನಮ್ಮ ನಾಡು"],c:1}
-];
-let questions=JSON.parse(localStorage.getItem("quizQuestionsV2")||"null")||sample;
-let scores=[0,0,0,0],currentRound="r1",activeQuestions=[],index=0,seconds=30,points=10,timer=null,locked=false,buzzerTeam=-1;
-function save(){localStorage.setItem("quizQuestionsV2",JSON.stringify(questions));}
-function renderScores(){$("scores").innerHTML=scores.map((s,i)=>`<div class="team"><strong>ತಂಡ ${"ABCD"[i]}</strong><span>${s}</span><small>ಅಂಕಗಳು</small></div>`).join("");}
-function chooseRound(r){currentRound=r;document.querySelectorAll(".round").forEach(b=>b.classList.toggle("active",b.dataset.round===r));$("subjectBox").classList.toggle("hidden",r!=="r2");$("seconds").value=r==="r4"?10:30;$("setupMessage").textContent=roundNames[r]+" ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.";}
-function showOnly(id){["setup","game","buzzer","result","admin","rules"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-function startRound(){
-seconds=Math.max(5,Number($("seconds").value)||30);points=Math.max(1,Number($("points").value)||10);
-const subject=$("subject").value;
-activeQuestions=questions.filter(q=>q.round===currentRound&&(currentRound!=="r2"||q.subject===subject));
-if(!activeQuestions.length){$("setupMessage").textContent="ಈ ರೌಂಡ್‌ಗೆ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ. ಶಿಕ್ಷಕರ ವಿಭಾಗದಲ್ಲಿ ಮೊದಲು ಪ್ರಶ್ನೆ ಸೇರಿಸಿ.";return;}
-index=0;showOnly(currentRound==="r5"?"buzzer":"game");
-if(currentRound==="r5")showBuzzer();else showQuestion();
-}
-function showQuestion(){
-if(index>=activeQuestions.length){finishRound();return;}
-locked=false;const q=activeQuestions[index];$("roundLabel").textContent=roundNames[currentRound];$("subjectLabel").textContent="ವಿಷಯ: "+q.subject+" | ಪ್ರಶ್ನೆ "+(index+1)+" / "+activeQuestions.length;
-$("question").textContent=q.q;$("questionImageWrap").classList.toggle("hidden",!q.image);if(q.image)$("questionImage").src=q.image;
-$("turnInfo").textContent="ಈಗ ಉತ್ತರಿಸುವ ತಂಡ: ತಂಡ "+ "ABCD"[index%4];
-$("options").innerHTML=q.o.map((v,i)=>`<button onclick="answer(${i})">${"ABCD"[i]}. ${v}</button>`).join("");
-$("message").textContent="";$("next").classList.add("hidden");runTimer();
-}
-function runTimer(){clearInterval(timer);let left=currentRound==="r4"?10:seconds;$("timer").textContent="⏱ "+left;timer=setInterval(()=>{left--;$("timer").textContent="⏱ "+left;if(left<=0){clearInterval(timer);locked=true;$("message").textContent="ಸಮಯ ಮುಗಿದಿದೆ!";disableOptions();$("next").classList.remove("hidden");}},1000);}
-function answer(n){if(locked)return;locked=true;clearInterval(timer);const q=activeQuestions[index],team=index%4;const buttons=[...document.querySelectorAll("#options button")];buttons[q.c].classList.add("correct");if(n===q.c){scores[team]+=points;$("message").textContent="🎉 ಸರಿಯಾದ ಉತ್ತರ! ತಂಡ "+ "ABCD"[team]+" ಗೆ "+points+" ಅಂಕಗಳು.";}else{buttons[n].classList.add("wrong");$("message").textContent="ಸರಿಯಾದ ಉತ್ತರ: "+q.o[q.c];}renderScores();disableOptions();$("next").classList.remove("hidden");}
-function disableOptions(){document.querySelectorAll("#options button").forEach(b=>b.disabled=true);}
-function nextQuestion(){index++;showQuestion();}
-function showBuzzer(){if(index>=activeQuestions.length){finishRound();return;}const q=activeQuestions[index];$("buzzerQuestion").textContent="ಪ್ರಶ್ನೆ "+(index+1)+": "+q.q;$("buzzerTeams").innerHTML=["A","B","C","D"].map((t,i)=>`<button onclick="selectBuzzer(${i})">🔔 ತಂಡ ${t} ಬಜರ್</button>`).join("");$("buzzerAnswer").classList.add("hidden");$("buzzerMessage").textContent="";buzzerTeam=-1;}
-function selectBuzzer(i){buzzerTeam=i;const q=activeQuestions[index];$("buzzerTeams").innerHTML=`<div class="notice">ತಂಡ ${"ABCD"[i]} ಮೊದಲು ಬಜರ್ ಒತ್ತಿದೆ.</div>`;$("buzzerTeamLabel").textContent="ತಂಡ "+ "ABCD"[i]+" ಉತ್ತರಿಸಲಿ";$("buzzerOptions").innerHTML=q.o.map((v,j)=>`<button onclick="buzzerAnswer(${j})">${"ABCD"[j]}. ${v}</button>`).join("");$("buzzerAnswer").classList.remove("hidden");}
-function buzzerAnswer(n){const q=activeQuestions[index];if(n===q.c){scores[buzzerTeam]+=points;$("buzzerMessage").textContent="ಸರಿಯಾದ ಉತ್ತರ! ತಂಡ "+ "ABCD"[buzzerTeam]+" ಗೆ "+points+" ಅಂಕಗಳು.";}else{$("buzzerMessage").textContent="ತಪ್ಪು ಉತ್ತರ. ಸರಿಯಾದ ಉತ್ತರ: "+q.o[q.c];}renderScores();[...document.querySelectorAll("#buzzerOptions button")].forEach(b=>b.disabled=true);}
-function nextBuzzer(){index++;showBuzzer();}
-function finishRound(){clearInterval(timer);showOnly("result");$("roundResult").innerHTML="<h3>"+roundNames[currentRound]+"</h3>"+scores.map((s,i)=>`<div class="scoreline"><span>ತಂಡ ${"ABCD"[i]}</span><strong>${s} ಅಂಕಗಳು</strong></div>`).join("");}
-function endRound(){clearInterval(timer);finishRound();}
-function backToSetup(){showOnly("setup");}
-function showAdmin(){showOnly("admin");renderQuestionList();}
-function hideAdmin(){showOnly("setup");}
-function showRules(){showOnly("rules");}
-function hideRules(){showOnly("setup");}
+const subjects=["ಸಾಮಾನ್ಯ ಜ್ಞಾನ","ವಿಜ್ಞಾನ","ಗಣಿತ","ಸಮಾಜ ವಿಜ್ಞಾನ","ಇಂಗ್ಲಿಷ್"];
+let questions=JSON.parse(localStorage.getItem("schoolQuizQuestions")||"[]");
+let scores=JSON.parse(localStorage.getItem("schoolQuizScores")||'{"A":0,"B":0,"C":0,"D":0}');
+let selectedSubject="ಸಾಮಾನ್ಯ ಜ್ಞಾನ", quizQuestions=[], current=0, answered=false;
+function save(){localStorage.setItem("schoolQuizQuestions",JSON.stringify(questions));localStorage.setItem("schoolQuizScores",JSON.stringify(scores))}
+function renderScores(){["A","B","C","D"].forEach(t=>document.getElementById("score"+t).textContent=scores[t])}
+function chooseSubject(el){document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));el.classList.add("active");selectedSubject=el.dataset.subject;document.getElementById("subjectSelect").value=selectedSubject;document.getElementById("adminSubject").value=selectedSubject}
+function selectSubjectFromDropdown(){selectedSubject=document.getElementById("subjectSelect").value;document.querySelectorAll(".subject").forEach(x=>x.classList.toggle("active",x.dataset.subject===selectedSubject));document.getElementById("adminSubject").value=selectedSubject}
 function addQuestion(){
-const q=$("qtext").value.trim(),o=[$("optA").value.trim(),$("optB").value.trim(),$("optC").value.trim(),$("optD").value.trim()];
-if(!q||o.some(x=>!x)){alert("ಪ್ರಶ್ನೆ ಮತ್ತು ನಾಲ್ಕು ಆಯ್ಕೆಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.");return;}
-questions.push({round:$("adminRound").value,subject:$("adminSubject").value,q,o,c:Number($("correct").value),image:$("imageUrl").value.trim()});
-save();["qtext","optA","optB","optC","optD","imageUrl"].forEach(id=>$(id).value="");
-$("adminMessage").textContent="ಪ್ರಶ್ನೆ ಉಳಿಸಲಾಗಿದೆ. ಒಟ್ಟು "+questions.length+" ಪ್ರಶ್ನೆಗಳು.";renderQuestionList();
+ const subject=document.getElementById("adminSubject").value,q=document.getElementById("qText").value.trim(),opts=["optA","optB","optC","optD"].map(id=>document.getElementById(id).value.trim()),correct=Number(document.getElementById("correct").value),image=document.getElementById("imageUrl").value.trim();
+ if(!q||opts.some(x=>!x)){alert("ಪ್ರಶ್ನೆ ಮತ್ತು ನಾಲ್ಕೂ ಉತ್ತರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.");return}
+ questions.push({subject,q,opts,correct,image});save();document.getElementById("notice").textContent=subject+" ವಿಷಯಕ್ಕೆ ಪ್ರಶ್ನೆ ಸೇರಿಸಲಾಗಿದೆ. ಒಟ್ಟು "+questions.filter(x=>x.subject===subject).length+" ಪ್ರಶ್ನೆಗಳು.";
+ ["qText","imageUrl","optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
 }
-function renderQuestionList(){$("questionList").innerHTML=questions.map((q,i)=>`<div class="scoreline"><span>${i+1}. ${q.q}<br><small>${roundNames[q.round]} • ${q.subject}</small></span><button class="danger" onclick="deleteQuestion(${i})">ಅಳಿಸಿ</button></div>`).join("")||"ಇನ್ನೂ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ.";}
-function deleteQuestion(i){if(confirm("ಈ ಪ್ರಶ್ನೆಯನ್ನು ಅಳಿಸಬೇಕೇ?")){questions.splice(i,1);save();renderQuestionList();}}
-function exportQuestions(){const blob=new Blob([JSON.stringify(questions,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="school-quiz-backup.json";a.click();URL.revokeObjectURL(a.href);}
-renderScores();chooseRound("r1");
+function showQuestionCount(){alert(subjects.map(s=>s+": "+questions.filter(q=>q.subject===s).length+" ಪ್ರಶ್ನೆಗಳು").join("\n"))}
+function startQuiz(){selectedSubject=document.getElementById("subjectSelect").value;quizQuestions=questions.filter(q=>q.subject===selectedSubject);if(!quizQuestions.length){alert(selectedSubject+" ವಿಷಯಕ್ಕೆ ಇನ್ನೂ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ. ಮೊದಲು ಶಿಕ್ಷಕರ ವಿಭಾಗದಲ್ಲಿ ಪ್ರಶ್ನೆ ಸೇರಿಸಿ.");return}current=0;document.getElementById("playArea").style.display="block";showQuestion()}
+function showQuestion(){answered=false;const q=quizQuestions[current];document.getElementById("progress").textContent=selectedSubject+" | ಪ್ರಶ್ನೆ "+(current+1)+" / "+quizQuestions.length;document.getElementById("questionText").textContent=q.q;const img=document.getElementById("questionImage");if(q.image){img.src=q.image;img.style.display="block"}else{img.style.display="none";img.removeAttribute("src")}document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");document.getElementById("answers").innerHTML="";q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>checkAnswer(i,b);document.getElementById("answers").appendChild(b)})}
+function checkAnswer(i,btn){if(answered)return;answered=true;const q=quizQuestions[current],team=document.getElementById("teamSelect").value;document.querySelectorAll(".answer").forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add("correct")});if(i===q.correct){scores[team]+=10;save();renderScores();document.getElementById("feedback").textContent="ಸರಿಯಾದ ಉತ್ತರ! "+team+" ತಂಡಕ್ಕೆ 10 ಅಂಕಗಳು."}else{btn.classList.add("wrong");document.getElementById("feedback").textContent="ಸರಿಯಾದ ಉತ್ತರ: "+String.fromCharCode(65+q.correct)}document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=current===quizQuestions.length-1?"ಫಲಿತಾಂಶ ಮುಗಿಸಿ":"ಮುಂದಿನ ಪ್ರಶ್ನೆ"}
+function nextQuestion(){if(current<quizQuestions.length-1){current++;showQuestion()}else endQuiz()}
+function endQuiz(){document.getElementById("playArea").style.display="none";alert("ಕ್ವಿಜ್ ಮುಕ್ತಾಯ! ಅಂಕಗಳನ್ನು ಸ್ಕೋರ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ನೋಡಬಹುದು.");}
+function resetScores(){if(confirm("ಎಲ್ಲ ತಂಡಗಳ ಅಂಕಗಳನ್ನು ಮರುಹೊಂದಿಸಬೇಕೇ?")){scores={A:0,B:0,C:0,D:0};save();renderScores()}}
+renderScores();
 </script>
-</body></html>
+</body>
+</html>
