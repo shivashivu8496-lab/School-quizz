@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Quiz Master</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a38;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px 12px;background:#1d2c5c}
+header h1{color:#ffcc24;margin:5px}
+header p{margin:8px;color:#dce5ff}
+main{max-width:950px;margin:auto;padding:18px}
+.card{background:#1d2c5c;padding:20px;border-radius:15px;margin-bottom:18px}
+h2{color:#ffcc24}
+button,input{font-size:16px;border:0;border-radius:9px;padding:12px;margin:5px}
+button{background:#ffca28;color:#172044;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4}
+input{max-width:100%;width:100%;margin:7px 0}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.team{background:#293d79;padding:14px;text-align:center;border-radius:12px}
+.team strong{display:block;font-size:19px}
+.team span{font-size:25px;color:#ffcc24}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.options button{background:#344a86;color:white;text-align:left}
+.options button:hover{background:#5069ac}
+#question{font-size:23px;line-height:1.5}
+#timer{font-size:25px;color:#ffcc24;font-weight:bold}
+.hidden{display:none}
+.small{font-size:13px;color:#c6d1f1}
+@media(max-width:550px){
+ .teams{grid-template-columns:1fr 1fr}
+ .options{grid-template-columns:1fr}
+ #question{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🏆 ಕನ್ನಡ ಕ್ವಿಜ್ ಮಾಸ್ಟರ್</h1>
+<p>ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಬೊಮ್ಲಾಪುರ</p>
+<p>ಪ್ರಶ್ನಿಸು • ಯೋಚಿಸು • ಉತ್ತರಿಸು • ಗೆಲ್ಲು</p>
+</header>
+<main>
+<section class="card">
+<h2>🏅 ತಂಡಗಳ ಅಂಕಗಳು</h2>
+<div class="teams" id="scores"></div>
+</section>
+
+<section class="card" id="home">
+<h2>ಕ್ವಿಜ್ ಸ್ಪರ್ಧೆ</h2>
+<p>ತಂಡಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಿ ರಸಪ್ರಶ್ನೆ ಪ್ರಾರಂಭಿಸಿ.</p>
+<label>ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ಸಮಯ (ಸೆಕೆಂಡ್)</label>
+<input id="seconds" type="number" value="30" min="5">
+<button onclick="startQuiz()">ಕ್ವಿಜ್ ಪ್ರಾರಂಭಿಸಿ ▶</button>
+<button onclick="showAdmin()">ಶಿಕ್ಷಕರ ವಿಭಾಗ ⚙</button>
+</section>
+
+<section class="card hidden" id="game">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+<strong id="progress">ಪ್ರಶ್ನೆ 1</strong>
+<span id="timer">30</span>
+</div>
+<h2 id="question"></h2>
+<div class="options" id="options"></div>
+<p id="message"></p>
+<button onclick="nextQuestion()" id="next" class="hidden">ಮುಂದಿನ ಪ್ರಶ್ನೆ ➜</button>
+</section>
+
+<section class="card hidden" id="result">
+<h2>🏆 ಸ್ಪರ್ಧೆ ಮುಕ್ತಾಯ!</h2>
+<h3 id="winner"></h3>
+<div id="finalScores"></div>
+<button onclick="resetQuiz()">ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ</button>
+</section>
+
+<section class="card hidden" id="admin">
+<h2>ಶಿಕ್ಷಕರ ವಿಭಾಗ – ಪ್ರಶ್ನೆ ಸೇರಿಸಿ</h2>
+<label>ಪ್ರಶ್ನೆ</label>
+<input id="qtext" placeholder="ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ">
+<label>ಆಯ್ಕೆ A</label><input id="a" placeholder="ಮೊದಲ ಉತ್ತರ">
+<label>ಆಯ್ಕೆ B</label><input id="b" placeholder="ಎರಡನೇ ಉತ್ತರ">
+<label>ಆಯ್ಕೆ C</label><input id="c" placeholder="ಮೂರನೇ ಉತ್ತರ">
+<label>ಆಯ್ಕೆ D</label><input id="d" placeholder="ನಾಲ್ಕನೇ ಉತ್ತರ">
+<label>ಸರಿಯಾದ ಉತ್ತರ</label>
+<select id="correct" style="padding:12px;border-radius:8px">
+<option value="0">A</option><option value="1">B</option>
+<option value="2">C</option><option value="3">D</option>
+</select>
+<br><br>
+<button onclick="addQuestion()">ಪ್ರಶ್ನೆ ಉಳಿಸಿ +</button>
+<p id="adminMessage"></p>
+<button onclick="hideAdmin()">ಹಿಂದಕ್ಕೆ</button>
+<p class="small">ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಪ್ರಶ್ನೆಗಳು ಉಳಿಯುತ್ತವೆ.</p>
+</section>
+</main>
+<script>
+const defaultQuestions=[
+{q:"ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?",o:["ಮೈಸೂರು","ಬೆಂಗಳೂರು","ಮಂಗಳೂರು","ಹುಬ್ಬಳ್ಳಿ"],c:1},
+{q:"ಭಾರತದ ರಾಷ್ಟ್ರಪಕ್ಷಿ ಯಾವುದು?",o:["ಗಿಳಿ","ನವಿಲು","ಹದ್ದು","ಪಾರಿವಾಳ"],c:1},
+{q:"ಒಂದು ವಾರದಲ್ಲಿ ಎಷ್ಟು ದಿನಗಳಿವೆ?",o:["ಐದು","ಆರು","ಏಳು","ಎಂಟು"],c:2},
+{q:"ಸಸ್ಯಗಳು ಆಹಾರ ತಯಾರಿಸುವ ಕ್ರಿಯೆ ಯಾವುದು?",o:["ಉಸಿರಾಟ","ಜೀರ್ಣಕ್ರಿಯೆ","ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ","ಆವಿಯಾಗುವಿಕೆ"],c:2},
+{q:"ಭಾರತದ ರಾಷ್ಟ್ರಗೀತೆ ಯಾವುದು?",o:["ವಂದೇ ಮಾತರಂ","ಜನ ಗಣ ಮನ","ಸಾರೆ ಜಹಾಂ ಸೇ ಅಚ್ಛಾ","ನಮ್ಮ ನಾಡು"],c:1}
+];
+let questions=JSON.parse(localStorage.getItem("schoolQuizQuestions")||"null")||defaultQuestions;
+let scores=[0,0,0,0],index=0,team=0,time=30,clock=null,answered=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("schoolQuizQuestions",JSON.stringify(questions))}
+function renderScores(){
+$("scores").innerHTML=scores.map((s,i)=>`<div class="team"><strong>ತಂಡ ${"ABCD"[i]}</strong><span>${s}</span><br><small>ಅಂಕಗಳು</small></div>`).join("");
+}
+function startQuiz(){
+if(!questions.length){alert("ಮೊದಲು ಪ್ರಶ್ನೆ ಸೇರಿಸಿ");return}
+scores=[0,0,0,0];index=0;
+time=Math.max(5,Number($("seconds").value)||30);
+$("home").classList.add("hidden");
+$("result").classList.add("hidden");
+$("game").classList.remove("hidden");
+renderScores();showQuestion();
+}
+function showQuestion(){
+if(index>=questions.length){finish();return}
+answered=false;team=index%4;
+let q=questions[index];
+$("progress").textContent=`ಪ್ರಶ್ನೆ ${index+1} / ${questions.length} | ತಂಡ ${"ABCD"[team]}`;
+$("question").textContent=q.q;
+$("options").innerHTML=q.o.map((v,i)=>`<button onclick="answer(${i})">${"ABCD"[i]}. ${v}</button>`).join("");
+$("message").textContent="ತಂಡ "+ "ABCD"[team]+" ಉತ್ತರಿಸಲಿ!";
+$("next").classList.add("hidden");
+time=Math.max(5,Number($("seconds").value)||30);
+$("timer").textContent="⏱ "+time;
+clearInterval(clock);
+clock=setInterval(()=>{
+time--;$("timer").textContent="⏱ "+time;
+if(time<=0){clearInterval(clock);answered=true;$("message").textContent="ಸಮಯ ಮುಗಿದಿದೆ!";disableOptions();$("next").classList.remove("hidden")}
+},1000);
+}
+function answer(choice){
+if(answered)return;
+answered=true;clearInterval(clock);
+let q=questions[index];
+if(choice===q.c){scores[team]+=10;$("message").textContent="🎉 ಸರಿಯಾದ ಉತ್ತರ! ತಂಡಕ್ಕೆ 10 ಅಂಕಗಳು."}
+else{$("message").textContent="ಉತ್ತರ ತಪ್ಪಾಗಿದೆ. ಸರಿಯಾದ ಉತ್ತರ: "+q.o[q.c]}
+renderScores();disableOptions();$("next").classList.remove("hidden");
+}
+function disableOptions(){
+document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
+}
+function nextQuestion(){index++;showQuestion()}
+function finish(){
+clearInterval(clock);
+$("game").classList.add("hidden");
+$("result").classList.remove("hidden");
+let max=Math.max(...scores);
+let winners=scores.map((s,i)=>s===max?"ತಂಡ "+ "ABCD"[i]:null).filter(Boolean);
+$("winner").textContent="ವಿಜೇತ: "+winners.join(", ")+" 🏆";
+$("finalScores").innerHTML=scores.map((s,i)=>`<p>ತಂಡ ${"ABCD"[i]} : ${s} ಅಂಕಗಳು</p>`).join("");
+}
+function resetQuiz(){
+$("result").classList.add("hidden");$("home").classList.remove("hidden");
+scores=[0,0,0,0];renderScores();
+}
+function showAdmin(){
+$("home").classList.add("hidden");$("admin").classList.remove("hidden");
+}
+function hideAdmin(){
+$("admin").classList.add("hidden");$("home").classList.remove("hidden");
+}
+function addQuestion(){
+let q=$("qtext").value.trim();
+let o=[$("a").value.trim(),$("b").value.trim(),$("c").value.trim(),$("d").value.trim()];
+if(!q||o.some(x=>!x)){alert("ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ");return}
+questions.push({q,o,c:Number($("correct").value)});
+save();
+["qtext","a","b","c","d"].forEach(id=>$(id).value="");
+$("adminMessage").textContent="ಪ್ರಶ್ನೆ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ. ಒಟ್ಟು "+questions.length+" ಪ್ರಶ್ನೆಗಳು.";
+}
+renderScores();
+</script>
+</body>
+</html>
