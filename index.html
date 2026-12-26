@@ -86,7 +86,7 @@ button.secondary{background:#dbe4ff}button.danger{background:#ff7777}button:disa
 <p>ಆಯ್ಕೆ ಮಾಡಿದ ವಿಷಯದ ಪ್ರಶ್ನೆಗಳನ್ನು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಪ್ರದರ್ಶಿಸಿ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 30 ಸೆಕೆಂಡುಗಳು. ಉತ್ತರಿಸಿದ ನಂತರ ಸರಿಯಾದ ಉತ್ತರ ತೋರಿಸಲಾಗುತ್ತದೆ. ಶಿಕ್ಷಕರು ಮುಂದಿನ ಪ್ರಶ್ನೆಯನ್ನು ಕೈಯಾರೆ ಆಯ್ಕೆಮಾಡಬಹುದು.</p>
 <label for="teamSelect">ಈಗ ಉತ್ತರಿಸುವ ತಂಡ</label>
 <select id="teamSelect"><option value="A">ತಂಡ A</option><option value="B">ತಂಡ B</option><option value="C">ತಂಡ C</option><option value="D">ತಂಡ D</option></select>
-<div class="music-controls"><button id="musicToggle" class="secondary" onclick="toggleMusic()">🎵 Music ON</button><label class="music-volume" for="musicVolume">ಸಂಗೀತದ ಧ್ವನಿ</label><input id="musicVolume" type="range" min="0" max="100" value="28" oninput="setMusicVolume(this.value)"></div>
+<div class="music-controls"><button id="musicToggle" class="secondary" onclick="toggleMusic()">🔇 Music OFF</button><label class="music-volume" for="musicVolume">ಸಂಗೀತದ ಧ್ವನಿ</label><input id="musicVolume" type="range" min="0" max="100" value="28" oninput="setMusicVolume(this.value)"></div>
 <button onclick="startQuiz()">ಆಯ್ಕೆ ಮಾಡಿದ ವಿಷಯದ ಕ್ವಿಜ್ ಪ್ರಾರಂಭಿಸಿ</button>
 <div id="playArea">
 <div class="small" id="progress"></div>
@@ -109,7 +109,7 @@ const QUESTION_TIME=30, AUTO_NEXT_DELAY=1800;
 let questions=JSON.parse(localStorage.getItem("schoolQuizQuestions")||"[]");
 let scores=JSON.parse(localStorage.getItem("schoolQuizScores")||'{"A":0,"B":0,"C":0,"D":0}');
 let selectedSubject="ಸಾಮಾನ್ಯ ಜ್ಞಾನ",quizQuestions=[],current=0,answered=false,timerId=null,nextId=null,timeLeft=QUESTION_TIME;
-let audioCtx=null,musicOn=true,musicTimer=null,musicStep=0,musicGain=null;
+let audioCtx=null,musicOn=false,musicTimer=null,musicStep=0,musicGain=null;
 function save(){localStorage.setItem("schoolQuizQuestions",JSON.stringify(questions));localStorage.setItem("schoolQuizScores",JSON.stringify(scores))}
 function renderScores(){["A","B","C","D"].forEach(t=>document.getElementById("score"+t).textContent=scores[t])}
 function chooseSubject(el){document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));el.classList.add("active");selectedSubject=el.dataset.subject;document.getElementById("subjectSelect").value=selectedSubject;document.getElementById("adminSubject").value=selectedSubject}
@@ -138,7 +138,7 @@ function musicNote(freq,duration=0.42,volume=0.10,type="sine"){if(!audioCtx||!mu
 function musicBeat(){if(!musicOn||!audioCtx)return;const scale=[261.63,329.63,392.00,493.88,392.00,329.63,293.66,349.23];const f=scale[musicStep%scale.length];musicNote(f,0.48,0.075,"sine");if(musicStep%4===0)musicNote(f/2,0.65,0.035,"triangle");musicStep++;}
 function startMusic(){if(!musicOn)return;const ctx=ensureAudio();if(!ctx)return;if(musicTimer)clearInterval(musicTimer);setMusicVolume(document.getElementById("musicVolume")?.value||28);musicStep=0;musicBeat();musicTimer=setInterval(musicBeat,520)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(musicGain&&audioCtx)musicGain.gain.setTargetAtTime(0.0001,audioCtx.currentTime,0.12)}
-function toggleMusic(){musicOn=!musicOn;document.getElementById("musicToggle").textContent=musicOn?"🎵 Music ON":"🔇 Music OFF";if(musicOn){if(document.getElementById("playArea").style.display!=="none")startMusic();else ensureAudio()}else stopMusic()}
+function toggleMusic(){musicOn=!musicOn;document.getElementById("musicToggle").textContent=musicOn?"🎵 Music ON":"🔇 Music OFF";if(musicOn){startMusic()}else{stopMusic()}}
 function playTick(){const ctx=ensureAudio();if(!ctx)return;musicNote(880,0.055,0.045,"square")}
 function playCue(kind){const ctx=ensureAudio();if(!ctx)return;const old=musicOn;stopMusic();if(kind==="correct"){musicNote(523.25,0.22,0.16,"triangle");setTimeout(()=>musicNote(659.25,0.28,0.14,"triangle"),130);setTimeout(()=>musicNote(783.99,0.35,0.12,"triangle"),270)}else if(kind==="wrong"){musicNote(220,0.32,0.13,"sawtooth")}else{musicNote(392,0.18,0.10,"triangle");setTimeout(()=>musicNote(293.66,0.35,0.10,"triangle"),170)}if(old&&kind!=="timeout")setTimeout(()=>{if(musicOn&&document.getElementById("playArea").style.display!=="none")startMusic()},700)}
 renderScores();
